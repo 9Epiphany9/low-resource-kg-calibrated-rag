@@ -183,9 +183,9 @@ def fill_cover_line(para, label_text, value_text, underline_val=True, val_size=1
     """清空模板封面行并重新写入标签与下划线填写值，确保对齐整洁。"""
     for r in list(para.runs):
         r._element.getparent().remove(r._element)
-    r_lbl = para.add_run(label_text)
+    r_lbl = para.add_run(label_text + " ")
     set_run_font(r_lbl, cn_font="宋体", en_font="Times New Roman", size_pt=15, bold=True)
-    r_val = para.add_run(f" {value_text} ")
+    r_val = para.add_run(f" {value_text} " if val_size >= 14 else value_text)
     set_run_font(r_val, cn_font="宋体", en_font="Times New Roman", size_pt=val_size, bold=True, underline=underline_val)
 
 
@@ -230,8 +230,8 @@ def build_docx():
     r_a4 = p_adv.add_run("  副教授  ")
     set_run_font(r_a4, cn_font="宋体", en_font="Times New Roman", size_pt=15, bold=True, underline=True)
 
-    doc.paragraphs[13].paragraph_format.first_line_indent = Pt(28)
-    fill_cover_line(doc.paragraphs[13], "Github网址：", GITHUB_URL, val_size=11)
+    doc.paragraphs[13].paragraph_format.first_line_indent = Pt(20)
+    fill_cover_line(doc.paragraphs[13], "Github网址：", GITHUB_URL, val_size=10.5)
     fill_cover_line(doc.paragraphs[14], "拟投期刊：", TARGET_JOURNAL)
     fill_cover_line(doc.paragraphs[15], "提交日期：", SUBMIT_DATE)
 
