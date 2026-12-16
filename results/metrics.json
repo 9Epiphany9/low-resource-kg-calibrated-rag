@@ -1,0 +1,2085 @@
+{
+  "dataset_stats": {
+    "bilingual_anchors": 173,
+    "train_items": 35,
+    "test_items": 40,
+    "kb_total_docs": 105,
+    "kg_stats": {
+      "num_entities": 260,
+      "num_triples": 308,
+      "num_doc_nodes": 80
+    }
+  },
+  "fdcu_stats": {
+    "raw_skewness": 0.1735,
+    "tukey_skewness": 0.1433,
+    "skew_reduction_pct": 17.4,
+    "domains": [
+      "agriculture",
+      "ai",
+      "materials",
+      "medical"
+    ]
+  },
+  "dense_ablation": {
+    "Raw Dense": {
+      "recall_at_1": 52.5,
+      "recall_at_3": 87.5,
+      "mrr_at_3": 68.33,
+      "noise_leakage": 52.5,
+      "answer_accuracy": 62.5,
+      "hallucination_rate": 37.5,
+      "fact_score": 63.5,
+      "verifier_trigger_rate": 0.0,
+      "avg_latency_ms": 1.28,
+      "kg_avg_expanded": 0.0,
+      "kg_avg_generated": 0.0,
+      "kg_path_recall": 0.0,
+      "kg_search_ms": 0.0
+    },
+    "FDCU Calibrated Dense": {
+      "recall_at_1": 57.5,
+      "recall_at_3": 85.0,
+      "mrr_at_3": 70.42,
+      "noise_leakage": 53.33,
+      "answer_accuracy": 65.0,
+      "hallucination_rate": 35.0,
+      "fact_score": 66.0,
+      "verifier_trigger_rate": 0.0,
+      "avg_latency_ms": 1.56,
+      "kg_avg_expanded": 0.0,
+      "kg_avg_generated": 0.0,
+      "kg_path_recall": 0.0,
+      "kg_search_ms": 0.0
+    }
+  },
+  "training_history": {
+    "encoder_loss": [
+      5.309,
+      1.4524,
+      0.3377,
+      0.1733,
+      0.1463,
+      0.1387,
+      0.1403,
+      0.1408,
+      0.1444,
+      0.141,
+      0.1447,
+      0.1422,
+      0.1446,
+      0.1444,
+      0.1404,
+      0.1353,
+      0.132,
+      0.1318,
+      0.1347,
+      0.1299,
+      0.1258,
+      0.1276,
+      0.1183,
+      0.1213,
+      0.1178,
+      0.1199,
+      0.1172,
+      0.1215,
+      0.1137,
+      0.1201,
+      0.116,
+      0.1117,
+      0.1161,
+      0.1217,
+      0.1057,
+      0.1109,
+      0.1185,
+      0.1107,
+      0.1151,
+      0.1081,
+      0.1114,
+      0.1112,
+      0.1079,
+      0.1058,
+      0.1125,
+      0.1107,
+      0.113,
+      0.1077,
+      0.1088,
+      0.1064,
+      0.109,
+      0.1068,
+      0.1053,
+      0.1155,
+      0.1061,
+      0.1037,
+      0.1047,
+      0.112,
+      0.111,
+      0.1096,
+      0.1068,
+      0.1038,
+      0.1036,
+      0.1034,
+      0.1106,
+      0.1088,
+      0.1098,
+      0.1084,
+      0.1066,
+      0.1016,
+      0.1051,
+      0.1082,
+      0.1033,
+      0.1028,
+      0.1066,
+      0.1095,
+      0.0996,
+      0.1035,
+      0.1027,
+      0.1014
+    ],
+    "reranker_loss": [
+      2.7006,
+      2.6514,
+      2.5388,
+      2.4561,
+      2.354,
+      2.2839,
+      2.1919,
+      2.1024,
+      1.9317,
+      1.8489,
+      1.6922,
+      1.5754,
+      1.4094,
+      1.3986,
+      1.2309,
+      1.1845,
+      1.098,
+      0.9989,
+      0.9174,
+      0.8738,
+      0.7996,
+      0.7314,
+      0.6399,
+      0.6627,
+      0.5912,
+      0.5294,
+      0.4532,
+      0.3844
+    ],
+    "verifier_loss": [
+      3.4322,
+      3.3398,
+      3.2016,
+      3.0611,
+      2.928,
+      2.7564,
+      2.5784,
+      2.3499,
+      2.1488,
+      1.9273,
+      1.7228,
+      1.4999,
+      1.4059,
+      1.215,
+      1.0708,
+      0.9906,
+      0.9658,
+      0.7961,
+      0.708,
+      0.6797,
+      0.6228,
+      0.5934,
+      0.4664,
+      0.4676,
+      0.4033,
+      0.412,
+      0.4076,
+      0.2952,
+      0.3719,
+      0.3156,
+      0.2944,
+      0.2954
+    ]
+  },
+  "comparison_metrics": {
+    "Native LLM": {
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "mrr_at_3": 0.0,
+      "noise_leakage": 0.0,
+      "answer_accuracy": 22.5,
+      "hallucination_rate": 77.5,
+      "fact_score": 23.5,
+      "verifier_trigger_rate": 0.0,
+      "avg_latency_ms": 0.0,
+      "kg_avg_expanded": 0.0,
+      "kg_avg_generated": 0.0,
+      "kg_path_recall": 0.0,
+      "kg_search_ms": 0.0
+    },
+    "Mono-RAG": {
+      "recall_at_1": 5.0,
+      "recall_at_3": 35.0,
+      "mrr_at_3": 19.17,
+      "noise_leakage": 14.17,
+      "answer_accuracy": 20.0,
+      "hallucination_rate": 80.0,
+      "fact_score": 21.67,
+      "verifier_trigger_rate": 0.0,
+      "avg_latency_ms": 1.2,
+      "kg_avg_expanded": 0.0,
+      "kg_avg_generated": 0.0,
+      "kg_path_recall": 0.0,
+      "kg_search_ms": 0.0
+    },
+    "CSC-RAG (Baseline)": {
+      "recall_at_1": 52.5,
+      "recall_at_3": 72.5,
+      "mrr_at_3": 62.08,
+      "noise_leakage": 37.5,
+      "answer_accuracy": 67.5,
+      "hallucination_rate": 27.5,
+      "fact_score": 70.67,
+      "verifier_trigger_rate": 10.0,
+      "avg_latency_ms": 7.09,
+      "kg_avg_expanded": 0.0,
+      "kg_avg_generated": 0.0,
+      "kg_path_recall": 0.0,
+      "kg_search_ms": 0.0
+    },
+    "CSC-RAG + FDCU": {
+      "recall_at_1": 52.5,
+      "recall_at_3": 72.5,
+      "mrr_at_3": 62.08,
+      "noise_leakage": 37.5,
+      "answer_accuracy": 67.5,
+      "hallucination_rate": 27.5,
+      "fact_score": 70.67,
+      "verifier_trigger_rate": 10.0,
+      "avg_latency_ms": 7.2,
+      "kg_avg_expanded": 0.0,
+      "kg_avg_generated": 0.0,
+      "kg_path_recall": 0.0,
+      "kg_search_ms": 0.0
+    },
+    "CSC-RAG + KG(A*)": {
+      "recall_at_1": 62.5,
+      "recall_at_3": 90.0,
+      "mrr_at_3": 75.83,
+      "noise_leakage": 37.08,
+      "answer_accuracy": 82.5,
+      "hallucination_rate": 17.5,
+      "fact_score": 82.83,
+      "verifier_trigger_rate": 5.0,
+      "avg_latency_ms": 8.12,
+      "kg_avg_expanded": 27.4,
+      "kg_avg_generated": 37.45,
+      "kg_path_recall": 100.0,
+      "kg_search_ms": 0.212
+    },
+    "Full System (A*+FDCU)": {
+      "recall_at_1": 60.0,
+      "recall_at_3": 90.0,
+      "mrr_at_3": 75.0,
+      "noise_leakage": 38.33,
+      "answer_accuracy": 80.0,
+      "hallucination_rate": 20.0,
+      "fact_score": 80.33,
+      "verifier_trigger_rate": 5.0,
+      "avg_latency_ms": 8.46,
+      "kg_avg_expanded": 27.4,
+      "kg_avg_generated": 37.45,
+      "kg_path_recall": 100.0,
+      "kg_search_ms": 0.215
+    },
+    "Full System (MCTS+FDCU)": {
+      "recall_at_1": 60.0,
+      "recall_at_3": 90.0,
+      "mrr_at_3": 75.0,
+      "noise_leakage": 38.33,
+      "answer_accuracy": 80.0,
+      "hallucination_rate": 20.0,
+      "fact_score": 80.33,
+      "verifier_trigger_rate": 5.0,
+      "avg_latency_ms": 8.92,
+      "kg_avg_expanded": 11.05,
+      "kg_avg_generated": 12.4,
+      "kg_path_recall": 97.5,
+      "kg_search_ms": 0.405
+    }
+  },
+  "kg_search_comparison": {
+    "BFS": {
+      "recall_at_1": 65.0,
+      "recall_at_3": 87.5,
+      "mrr_at_3": 76.25,
+      "noise_leakage": 38.33,
+      "answer_accuracy": 82.5,
+      "hallucination_rate": 17.5,
+      "fact_score": 82.83,
+      "verifier_trigger_rate": 5.0,
+      "avg_latency_ms": 8.83,
+      "kg_avg_expanded": 43.35,
+      "kg_avg_generated": 65.1,
+      "kg_path_recall": 100.0,
+      "kg_search_ms": 0.25
+    },
+    "A*": {
+      "recall_at_1": 60.0,
+      "recall_at_3": 90.0,
+      "mrr_at_3": 75.0,
+      "noise_leakage": 38.33,
+      "answer_accuracy": 80.0,
+      "hallucination_rate": 20.0,
+      "fact_score": 80.33,
+      "verifier_trigger_rate": 5.0,
+      "avg_latency_ms": 8.46,
+      "kg_avg_expanded": 27.4,
+      "kg_avg_generated": 37.45,
+      "kg_path_recall": 100.0,
+      "kg_search_ms": 0.215
+    },
+    "MCTS": {
+      "recall_at_1": 60.0,
+      "recall_at_3": 90.0,
+      "mrr_at_3": 75.0,
+      "noise_leakage": 38.33,
+      "answer_accuracy": 80.0,
+      "hallucination_rate": 20.0,
+      "fact_score": 80.33,
+      "verifier_trigger_rate": 5.0,
+      "avg_latency_ms": 8.92,
+      "kg_avg_expanded": 11.05,
+      "kg_avg_generated": 12.4,
+      "kg_path_recall": 97.5,
+      "kg_search_ms": 0.405
+    }
+  },
+  "domain_breakdown": {
+    "Native LLM": {
+      "medical": {
+        "accuracy": 0.0,
+        "hallucination_rate": 100.0
+      },
+      "ai": {
+        "accuracy": 10.0,
+        "hallucination_rate": 90.0
+      },
+      "agriculture": {
+        "accuracy": 50.0,
+        "hallucination_rate": 50.0
+      },
+      "materials": {
+        "accuracy": 30.0,
+        "hallucination_rate": 70.0
+      }
+    },
+    "Mono-RAG": {
+      "medical": {
+        "accuracy": 20.0,
+        "hallucination_rate": 80.0
+      },
+      "ai": {
+        "accuracy": 30.0,
+        "hallucination_rate": 70.0
+      },
+      "agriculture": {
+        "accuracy": 10.0,
+        "hallucination_rate": 90.0
+      },
+      "materials": {
+        "accuracy": 20.0,
+        "hallucination_rate": 80.0
+      }
+    },
+    "CSC-RAG (Baseline)": {
+      "medical": {
+        "accuracy": 60.0,
+        "hallucination_rate": 30.0
+      },
+      "ai": {
+        "accuracy": 50.0,
+        "hallucination_rate": 40.0
+      },
+      "agriculture": {
+        "accuracy": 70.0,
+        "hallucination_rate": 30.0
+      },
+      "materials": {
+        "accuracy": 90.0,
+        "hallucination_rate": 10.0
+      }
+    },
+    "CSC-RAG + FDCU": {
+      "medical": {
+        "accuracy": 60.0,
+        "hallucination_rate": 30.0
+      },
+      "ai": {
+        "accuracy": 50.0,
+        "hallucination_rate": 40.0
+      },
+      "agriculture": {
+        "accuracy": 70.0,
+        "hallucination_rate": 30.0
+      },
+      "materials": {
+        "accuracy": 90.0,
+        "hallucination_rate": 10.0
+      }
+    },
+    "CSC-RAG + KG(A*)": {
+      "medical": {
+        "accuracy": 90.0,
+        "hallucination_rate": 10.0
+      },
+      "ai": {
+        "accuracy": 60.0,
+        "hallucination_rate": 40.0
+      },
+      "agriculture": {
+        "accuracy": 80.0,
+        "hallucination_rate": 20.0
+      },
+      "materials": {
+        "accuracy": 100.0,
+        "hallucination_rate": 0.0
+      }
+    },
+    "Full System (A*+FDCU)": {
+      "medical": {
+        "accuracy": 90.0,
+        "hallucination_rate": 10.0
+      },
+      "ai": {
+        "accuracy": 60.0,
+        "hallucination_rate": 40.0
+      },
+      "agriculture": {
+        "accuracy": 80.0,
+        "hallucination_rate": 20.0
+      },
+      "materials": {
+        "accuracy": 90.0,
+        "hallucination_rate": 10.0
+      }
+    },
+    "Full System (MCTS+FDCU)": {
+      "medical": {
+        "accuracy": 90.0,
+        "hallucination_rate": 10.0
+      },
+      "ai": {
+        "accuracy": 60.0,
+        "hallucination_rate": 40.0
+      },
+      "agriculture": {
+        "accuracy": 80.0,
+        "hallucination_rate": 20.0
+      },
+      "materials": {
+        "accuracy": 90.0,
+        "hallucination_rate": 10.0
+      }
+    }
+  },
+  "human_evaluation": {
+    "sample_size": 16,
+    "systems": [
+      "Mono-RAG",
+      "CSC-RAG (Baseline)",
+      "Full System (A*+FDCU)"
+    ],
+    "summary": {
+      "Mono-RAG": {
+        "faithfulness": 1.5,
+        "interpretability": 2.25,
+        "completeness": 2.38
+      },
+      "CSC-RAG (Baseline)": {
+        "faithfulness": 3.75,
+        "interpretability": 3.38,
+        "completeness": 4.06
+      },
+      "Full System (A*+FDCU)": {
+        "faithfulness": 4.0,
+        "interpretability": 4.75,
+        "completeness": 4.25
+      }
+    },
+    "records": [
+      {
+        "id": "te_01",
+        "scores": {
+          "Mono-RAG": {
+            "faithfulness": 5,
+            "interpretability": 4,
+            "completeness": 5
+          },
+          "CSC-RAG (Baseline)": {
+            "faithfulness": 1,
+            "interpretability": 2,
+            "completeness": 2
+          },
+          "Full System (A*+FDCU)": {
+            "faithfulness": 5,
+            "interpretability": 5,
+            "completeness": 5
+          }
+        },
+        "domain": "medical",
+        "sw_question": "Je, ni nini kazi ya insulini katika kudhibiti kiwango cha sukari kwenye damu?"
+      },
+      {
+        "id": "te_03",
+        "scores": {
+          "Mono-RAG": {
+            "faithfulness": 1,
+            "interpretability": 2,
+            "completeness": 2
+          },
+          "CSC-RAG (Baseline)": {
+            "faithfulness": 5,
+            "interpretability": 4,
+            "completeness": 5
+          },
+          "Full System (A*+FDCU)": {
+            "faithfulness": 5,
+            "interpretability": 5,
+            "completeness": 5
+          }
+        },
+        "domain": "medical",
+        "sw_question": "Virusi vya mafua hubadilika vipi haraka na kulazimisha chanjo mpya kila mwaka?"
+      },
+      {
+        "id": "te_06",
+        "scores": {
+          "Mono-RAG": {
+            "faithfulness": 1,
+            "interpretability": 2,
+            "completeness": 2
+          },
+          "CSC-RAG (Baseline)": {
+            "faithfulness": 5,
+            "interpretability": 4,
+            "completeness": 5
+          },
+          "Full System (A*+FDCU)": {
+            "faithfulness": 5,
+            "interpretability": 5,
+            "completeness": 5
+          }
+        },
+        "domain": "medical",
+        "sw_question": "Ni nini chanzo cha ugonjwa wa malaria na mbu aina gani husambaza vimelea vyake?"
+      },
+      {
+        "id": "te_09",
+        "scores": {
+          "Mono-RAG": {
+            "faithfulness": 1,
+            "interpretability": 2,
+            "completeness": 2
+          },
+          "CSC-RAG (Baseline)": {
+            "faithfulness": 1,
+            "interpretability": 2,
+            "completeness": 2
+          },
+          "Full System (A*+FDCU)": {
+            "faithfulness": 1,
+            "interpretability": 4,
+            "completeness": 2
+          }
+        },
+        "domain": "medical",
+        "sw_question": "Upimaji wa PCR hutambuaje uwepo wa virusi kwa usahihi mkubwa?"
+      },
+      {
+        "id": "te_11",
+        "scores": {
+          "Mono-RAG": {
+            "faithfulness": 1,
+            "interpretability": 2,
+            "completeness": 2
+          },
+          "CSC-RAG (Baseline)": {
+            "faithfulness": 1,
+            "interpretability": 2,
+            "completeness": 2
+          },
+          "Full System (A*+FDCU)": {
+            "faithfulness": 1,
+            "interpretability": 4,
+            "completeness": 2
+          }
+        },
+        "domain": "ai",
+        "sw_question": "Kwa nini Layer Normalization hutumika badala ya Batch Normalization katika mtandao wa Transformer?"
+      },
+      {
+        "id": "te_15",
+        "scores": {
+          "Mono-RAG": {
+            "faithfulness": 5,
+            "interpretability": 4,
+            "completeness": 5
+          },
+          "CSC-RAG (Baseline)": {
+            "faithfulness": 1,
+            "interpretability": 2,
+            "completeness": 2
+          },
+          "Full System (A*+FDCU)": {
+            "faithfulness": 1,
+            "interpretability": 4,
+            "completeness": 2
+          }
+        },
+        "domain": "ai",
+        "sw_question": "Changamoto ya kujifunza kwa mifano michache kwa mitandao ya CNN ni nini?"
+      },
+      {
+        "id": "te_17",
+        "scores": {
+          "Mono-RAG": {
+            "faithfulness": 1,
+            "interpretability": 2,
+            "completeness": 2
+          },
+          "CSC-RAG (Baseline)": {
+            "faithfulness": 5,
+            "interpretability": 4,
+            "completeness": 5
+          },
+          "Full System (A*+FDCU)": {
+            "faithfulness": 5,
+            "interpretability": 5,
+            "completeness": 5
+          }
+        },
+        "domain": "ai",
+        "sw_question": "Kwa nini hasara ya kulinganisha na mifano migumu hasi huboresha upangaji upya?"
+      },
+      {
+        "id": "te_19",
+        "scores": {
+          "Mono-RAG": {
+            "faithfulness": 1,
+            "interpretability": 2,
+            "completeness": 2
+          },
+          "CSC-RAG (Baseline)": {
+            "faithfulness": 5,
+            "interpretability": 4,
+            "completeness": 5
+          },
+          "Full System (A*+FDCU)": {
+            "faithfulness": 5,
+            "interpretability": 5,
+            "completeness": 5
+          }
+        },
+        "domain": "ai",
+        "sw_question": "Kwa nini uthibitisho wa uhalisia ni muhimu baada ya kizazi cha RAG?"
+      },
+      {
+        "id": "te_22",
+        "scores": {
+          "Mono-RAG": {
+            "faithfulness": 1,
+            "interpretability": 2,
+            "completeness": 2
+          },
+          "CSC-RAG (Baseline)": {
+            "faithfulness": 1,
+            "interpretability": 2,
+            "completeness": 2
+          },
+          "Full System (A*+FDCU)": {
+            "faithfulness": 5,
+            "interpretability": 5,
+            "completeness": 5
+          }
+        },
+        "domain": "agriculture",
+        "sw_question": "Faida kuu ya umwagiliaji wa matone katika kilimo cha maeneo kame ni ipi?"
+      },
+      {
+        "id": "te_24",
+        "scores": {
+          "Mono-RAG": {
+            "faithfulness": 1,
+            "interpretability": 2,
+            "completeness": 2
+          },
+          "CSC-RAG (Baseline)": {
+            "faithfulness": 5,
+            "interpretability": 4,
+            "completeness": 5
+          },
+          "Full System (A*+FDCU)": {
+            "faithfulness": 1,
+            "interpretability": 4,
+            "completeness": 2
+          }
+        },
+        "domain": "agriculture",
+        "sw_question": "Mti wa mbuyu huhifadhije maji mengi wakati wa msimu wa ukame?"
+      },
+      {
+        "id": "te_26",
+        "scores": {
+          "Mono-RAG": {
+            "faithfulness": 1,
+            "interpretability": 2,
+            "completeness": 2
+          },
+          "CSC-RAG (Baseline)": {
+            "faithfulness": 5,
+            "interpretability": 4,
+            "completeness": 5
+          },
+          "Full System (A*+FDCU)": {
+            "faithfulness": 5,
+            "interpretability": 5,
+            "completeness": 5
+          }
+        },
+        "domain": "agriculture",
+        "sw_question": "Kwa nini mazao ya jamii ya mikunde ni muhimu kwa rutuba ya udongo?"
+      },
+      {
+        "id": "te_29",
+        "scores": {
+          "Mono-RAG": {
+            "faithfulness": 1,
+            "interpretability": 2,
+            "completeness": 2
+          },
+          "CSC-RAG (Baseline)": {
+            "faithfulness": 5,
+            "interpretability": 4,
+            "completeness": 5
+          },
+          "Full System (A*+FDCU)": {
+            "faithfulness": 5,
+            "interpretability": 5,
+            "completeness": 5
+          }
+        },
+        "domain": "agriculture",
+        "sw_question": "Kwa nini kukausha nafaka vizuri kabla ya kuhifadhi huzuia sumu ya kuvu?"
+      },
+      {
+        "id": "te_31",
+        "scores": {
+          "Mono-RAG": {
+            "faithfulness": 1,
+            "interpretability": 2,
+            "completeness": 2
+          },
+          "CSC-RAG (Baseline)": {
+            "faithfulness": 5,
+            "interpretability": 4,
+            "completeness": 5
+          },
+          "Full System (A*+FDCU)": {
+            "faithfulness": 5,
+            "interpretability": 5,
+            "completeness": 5
+          }
+        },
+        "domain": "materials",
+        "sw_question": "Paneli za jua hubadilisha vipi nishati ya mwanga wa jua kuwa umeme?"
+      },
+      {
+        "id": "te_34",
+        "scores": {
+          "Mono-RAG": {
+            "faithfulness": 1,
+            "interpretability": 2,
+            "completeness": 2
+          },
+          "CSC-RAG (Baseline)": {
+            "faithfulness": 5,
+            "interpretability": 4,
+            "completeness": 5
+          },
+          "Full System (A*+FDCU)": {
+            "faithfulness": 5,
+            "interpretability": 5,
+            "completeness": 5
+          }
+        },
+        "domain": "materials",
+        "sw_question": "Kwa nini chuma cha pua hakishiki kutu kwa urahisi?"
+      },
+      {
+        "id": "te_35",
+        "scores": {
+          "Mono-RAG": {
+            "faithfulness": 1,
+            "interpretability": 2,
+            "completeness": 2
+          },
+          "CSC-RAG (Baseline)": {
+            "faithfulness": 5,
+            "interpretability": 4,
+            "completeness": 5
+          },
+          "Full System (A*+FDCU)": {
+            "faithfulness": 5,
+            "interpretability": 5,
+            "completeness": 5
+          }
+        },
+        "domain": "materials",
+        "sw_question": "Mbinu ya kutumia turbine za upepo wa baharini ina faida gani?"
+      },
+      {
+        "id": "te_38",
+        "scores": {
+          "Mono-RAG": {
+            "faithfulness": 1,
+            "interpretability": 2,
+            "completeness": 2
+          },
+          "CSC-RAG (Baseline)": {
+            "faithfulness": 5,
+            "interpretability": 4,
+            "completeness": 5
+          },
+          "Full System (A*+FDCU)": {
+            "faithfulness": 5,
+            "interpretability": 5,
+            "completeness": 5
+          }
+        },
+        "domain": "materials",
+        "sw_question": "Sifa ya kumbukumbu ya umbo katika vifaa vya tiba hutumika vipi?"
+      }
+    ]
+  },
+  "revision_examples": [
+    {
+      "id": "te_26",
+      "domain": "agriculture",
+      "sw_question": "Kwa nini mazao ya jamii ya mikunde ni muhimu kwa rutuba ya udongo?",
+      "gold_doc_id": "doc_pos_te_26",
+      "gold_fact": "豆科作物依托共生根瘤菌将大气氮气转化为氨态氮，提高土壤肥力",
+      "answer": "修正后回答（已校验锚定 [doc_pos_te_26]）：豆科植物根部与根瘤菌形成互利共生关系，能利用固氮酶将空气中植物无法直接利用的游离氮气（N2）转化为氨态氮，天然培肥土壤。",
+      "draft_answer": "根据参考并结合先验：豆科植物能够利用叶片直接从阳光中核聚变产生磷矿石和钾肥。",
+      "top_doc_ids": [
+        "doc_pos_te_26",
+        "doc_hardneg_te_26",
+        "doc_hardneg_te_38"
+      ],
+      "kg_paths": [
+        {
+          "doc_id": "doc_pos_te_26",
+          "score": 0.8634,
+          "depth": 3,
+          "path": [
+            [
+              "豆科固氮 (mikunde)",
+              "涉及机理",
+              "豆科根部与根瘤菌互利共生"
+            ],
+            [
+              "豆科根部与根瘤菌互利共生",
+              "核心效应",
+              "固氮酶将大气N2转化为氨态氮培肥土壤"
+            ],
+            [
+              "固氮酶将大气N2转化为氨态氮培肥土壤",
+              "证据锚定",
+              "doc_pos_te_26"
+            ]
+          ]
+        },
+        {
+          "doc_id": "doc_hardneg_te_27",
+          "score": 0.3358,
+          "depth": 4,
+          "path": [
+            [
+              "豆科固氮 (mikunde)",
+              "所属领域",
+              "领域:农业生态"
+            ],
+            [
+              "领域:农业生态",
+              "包含概念",
+              "红树林护岸 (mikoko)"
+            ],
+            [
+              "红树林护岸 (mikoko)",
+              "易混关联",
+              "淡水芦苇湿地过滤面源氮磷"
+            ],
+            [
+              "淡水芦苇湿地过滤面源氮磷",
+              "参考条目",
+              "doc_hardneg_te_27"
+            ]
+          ]
+        },
+        {
+          "doc_id": "doc_hardneg_te_26",
+          "score": 0.3197,
+          "depth": 2,
+          "path": [
+            [
+              "豆科固氮 (mikunde)",
+              "易混关联",
+              "十字花科根系分泌有机酸活化磷"
+            ],
+            [
+              "十字花科根系分泌有机酸活化磷",
+              "参考条目",
+              "doc_hardneg_te_26"
+            ]
+          ]
+        }
+      ],
+      "calibration_info": {
+        "matched_domain": "agriculture",
+        "domain_confidence": 0.2366,
+        "shrinkage_gamma": 0.0989
+      },
+      "verifier_triggered": true,
+      "hallucination_hint": "[HALLUCINATION_ALERT] 语义蕴含支持度偏低(p=0.02)（得分=0.23 < 0.48）。请依据精选证据 [doc_pos_te_26] 重构回答。",
+      "consistency_score": 0.2281,
+      "is_correct": true,
+      "is_hallucinated": false
+    },
+    {
+      "id": "te_35",
+      "domain": "materials",
+      "sw_question": "Mbinu ya kutumia turbine za upepo wa baharini ina faida gani?",
+      "gold_doc_id": "doc_pos_te_35",
+      "gold_fact": "海上无遮挡且海面粗糙度低，风速高而平稳，显著提升年满发利用小时",
+      "answer": "修正后回答（已校验锚定 [doc_pos_te_35]）：海上风电得益于海面粗糙度极低且无地形遮挡，风速更高且风切变平稳，单机可安装更大叶轮获得显著高于陆上风电的年满发利用小时数。",
+      "draft_answer": "根据参考并结合先验：海上风电优势在于涡轮机可以直接浸泡在海水中通过海流高速倒转。",
+      "top_doc_ids": [
+        "doc_pos_te_35",
+        "doc_hardneg_te_32",
+        "doc_bg_21"
+      ],
+      "kg_paths": [
+        {
+          "doc_id": "doc_pos_te_35",
+          "score": 0.4723,
+          "depth": 3,
+          "path": [
+            [
+              "海上风电 (upepo wa baharini)",
+              "涉及机理",
+              "海面粗糙度极低且无地形遮挡"
+            ],
+            [
+              "海面粗糙度极低且无地形遮挡",
+              "核心效应",
+              "风速高且平稳显著提升年满发利用小时"
+            ],
+            [
+              "风速高且平稳显著提升年满发利用小时",
+              "证据锚定",
+              "doc_pos_te_35"
+            ]
+          ]
+        },
+        {
+          "doc_id": "doc_hardneg_te_32",
+          "score": 0.4668,
+          "depth": 4,
+          "path": [
+            [
+              "海上风电 (upepo wa baharini)",
+              "所属领域",
+              "领域:材料能源"
+            ],
+            [
+              "领域:材料能源",
+              "包含概念",
+              "地热发电 (jotoardhi)"
+            ],
+            [
+              "地热发电 (jotoardhi)",
+              "易混关联",
+              "风力发电出力随风速三次方波动"
+            ],
+            [
+              "风力发电出力随风速三次方波动",
+              "参考条目",
+              "doc_hardneg_te_32"
+            ]
+          ]
+        },
+        {
+          "doc_id": "doc_hardneg_te_31",
+          "score": 0.2685,
+          "depth": 4,
+          "path": [
+            [
+              "海上风电 (upepo wa baharini)",
+              "所属领域",
+              "领域:材料能源"
+            ],
+            [
+              "领域:材料能源",
+              "包含概念",
+              "光伏电池 (paneli za jua)"
+            ],
+            [
+              "光伏电池 (paneli za jua)",
+              "易混关联",
+              "定日镜光热熔融盐蒸汽轮机发电"
+            ],
+            [
+              "定日镜光热熔融盐蒸汽轮机发电",
+              "参考条目",
+              "doc_hardneg_te_31"
+            ]
+          ]
+        }
+      ],
+      "calibration_info": {
+        "matched_domain": "agriculture",
+        "domain_confidence": 0.0787,
+        "shrinkage_gamma": 0.0863
+      },
+      "verifier_triggered": true,
+      "hallucination_hint": "[HALLUCINATION_ALERT] 语义蕴含支持度偏低(p=0.02)（得分=0.21 < 0.48）。请依据精选证据 [doc_pos_te_35] 重构回答。",
+      "consistency_score": 0.2063,
+      "is_correct": true,
+      "is_hallucinated": false
+    }
+  ],
+  "sample_logs": [
+    {
+      "id": "te_01",
+      "domain": "medical",
+      "sw_question": "Je, ni nini kazi ya insulini katika kudhibiti kiwango cha sukari kwenye damu?",
+      "gold_doc_id": "doc_pos_te_01",
+      "gold_fact": "胰岛素由胰岛 beta 细胞分泌，促进 GLUT4 葡萄糖摄取和肝糖原合成以降低血糖",
+      "answer": "依据参考证据：胰岛素由胰腺胰岛 beta 细胞分泌，通过与外周靶细胞受体结合激活 GLUT4 转运体上膜，促进骨骼肌与脂肪组织摄取葡萄糖并促进肝糖原合成以降低血糖。",
+      "draft_answer": "依据参考证据：胰岛素由胰腺胰岛 beta 细胞分泌，通过与外周靶细胞受体结合激活 GLUT4 转运体上膜，促进骨骼肌与脂肪组织摄取葡萄糖并促进肝糖原合成以降低血糖。",
+      "top_doc_ids": [
+        "doc_hardneg_te_01",
+        "doc_pos_te_01"
+      ],
+      "kg_paths": [
+        {
+          "doc_id": "doc_pos_te_01",
+          "score": 0.7595,
+          "depth": 3,
+          "path": [
+            [
+              "血糖调节 (sukari)",
+              "涉及机理",
+              "胰岛素受体信号通路"
+            ],
+            [
+              "胰岛素受体信号通路",
+              "核心效应",
+              "促进肝糖原合成与葡萄糖摄取"
+            ],
+            [
+              "促进肝糖原合成与葡萄糖摄取",
+              "证据锚定",
+              "doc_pos_te_01"
+            ]
+          ]
+        },
+        {
+          "doc_id": "doc_hardneg_te_01",
+          "score": 0.6959,
+          "depth": 2,
+          "path": [
+            [
+              "胰岛素 (insulini)",
+              "易混关联",
+              "胰岛alpha细胞胰高血糖素"
+            ],
+            [
+              "胰岛alpha细胞胰高血糖素",
+              "参考条目",
+              "doc_hardneg_te_01"
+            ]
+          ]
+        }
+      ],
+      "calibration_info": {
+        "matched_domain": "materials",
+        "domain_confidence": 0.1246,
+        "shrinkage_gamma": 0.09
+      },
+      "verifier_triggered": false,
+      "hallucination_hint": "",
+      "consistency_score": 0.9187,
+      "is_correct": true,
+      "is_hallucinated": false
+    },
+    {
+      "id": "te_02",
+      "domain": "medical",
+      "sw_question": "Dalili gani kuu hutokea wakati mgonjwa ana upungufu mkubwa wa madini ya chuma mwilini?",
+      "gold_doc_id": "doc_pos_te_02",
+      "gold_fact": "严重缺铁性贫血引起血红蛋白减少，导致苍白、乏力、心悸气短与匙状甲",
+      "answer": "依据参考证据：严重缺铁性贫血导致血红蛋白合成锐减，典型临床表现为面色苍白、持续乏力、活动后心悸气短、头晕注意力下降以及部分患者出现的异食癖与匙状甲（反甲）。",
+      "draft_answer": "依据参考证据：严重缺铁性贫血导致血红蛋白合成锐减，典型临床表现为面色苍白、持续乏力、活动后心悸气短、头晕注意力下降以及部分患者出现的异食癖与匙状甲（反甲）。",
+      "top_doc_ids": [
+        "doc_pos_te_02"
+      ],
+      "kg_paths": [
+        {
+          "doc_id": "doc_pos_te_02",
+          "score": 0.5347,
+          "depth": 3,
+          "path": [
+            [
+              "缺铁性贫血 (upungufu wa chuma)",
+              "涉及机理",
+              "血红蛋白合成锐减"
+            ],
+            [
+              "血红蛋白合成锐减",
+              "核心效应",
+              "面色苍白乏力心悸匙状甲"
+            ],
+            [
+              "面色苍白乏力心悸匙状甲",
+              "证据锚定",
+              "doc_pos_te_02"
+            ]
+          ]
+        },
+        {
+          "doc_id": "doc_hardneg_te_02",
+          "score": 0.3791,
+          "depth": 2,
+          "path": [
+            [
+              "缺铁性贫血 (upungufu wa chuma)",
+              "易混关联",
+              "维生素B12缺乏巨幼贫血"
+            ],
+            [
+              "维生素B12缺乏巨幼贫血",
+              "参考条目",
+              "doc_hardneg_te_02"
+            ]
+          ]
+        },
+        {
+          "doc_id": "doc_hardneg_te_07",
+          "score": 0.3442,
+          "depth": 4,
+          "path": [
+            [
+              "缺铁性贫血 (upungufu wa chuma)",
+              "所属领域",
+              "领域:医疗健康"
+            ],
+            [
+              "领域:医疗健康",
+              "包含概念",
+              "抗体免疫 (kingamwili)"
+            ],
+            [
+              "抗体免疫 (kingamwili)",
+              "易混关联",
+              "NK细胞固有免疫非特异裂解"
+            ],
+            [
+              "NK细胞固有免疫非特异裂解",
+              "参考条目",
+              "doc_hardneg_te_07"
+            ]
+          ]
+        }
+      ],
+      "calibration_info": {
+        "matched_domain": "materials",
+        "domain_confidence": 0.2308,
+        "shrinkage_gamma": 0.0985
+      },
+      "verifier_triggered": false,
+      "hallucination_hint": "",
+      "consistency_score": 0.9208,
+      "is_correct": true,
+      "is_hallucinated": false
+    },
+    {
+      "id": "te_03",
+      "domain": "medical",
+      "sw_question": "Virusi vya mafua hubadilika vipi haraka na kulazimisha chanjo mpya kila mwaka?",
+      "gold_doc_id": "doc_pos_te_03",
+      "gold_fact": "流感 RNA 病毒表面 HA/NA 易发生抗原漂移与重配，需每年更新疫苗",
+      "answer": "依据参考证据：流感病毒为分节段负链 RNA 病毒，其表面血凝素 HA 与神经氨酸酶 NA 易发生高频率抗原漂移（点突变）及基因组重配引发抗原转换，需每年更新疫苗株。",
+      "draft_answer": "依据参考证据：流感病毒为分节段负链 RNA 病毒，其表面血凝素 HA 与神经氨酸酶 NA 易发生高频率抗原漂移（点突变）及基因组重配引发抗原转换，需每年更新疫苗株。",
+      "top_doc_ids": [
+        "doc_pos_te_03",
+        "doc_hardneg_te_03",
+        "doc_hardneg_te_06"
+      ],
+      "kg_paths": [
+        {
+          "doc_id": "doc_pos_te_03",
+          "score": 0.644,
+          "depth": 3,
+          "path": [
+            [
+              "流感病毒 (virusi vya mafua)",
+              "涉及机理",
+              "分节段负链RNA基因组"
+            ],
+            [
+              "分节段负链RNA基因组",
+              "核心效应",
+              "HA与NA表面抗原漂移与重配"
+            ],
+            [
+              "HA与NA表面抗原漂移与重配",
+              "证据锚定",
+              "doc_pos_te_03"
+            ]
+          ]
+        },
+        {
+          "doc_id": "doc_pos_te_10",
+          "score": 0.4402,
+          "depth": 3,
+          "path": [
+            [
+              "新生儿疫苗 (chanjo)",
+              "涉及机理",
+              "母源IgG抗体3至6个月衰减"
+            ],
+            [
+              "母源IgG抗体3至6个月衰减",
+              "核心效应",
+              "早接种诱导适应性主动免疫记忆"
+            ],
+            [
+              "早接种诱导适应性主动免疫记忆",
+              "证据锚定",
+              "doc_pos_te_10"
+            ]
+          ]
+        },
+        {
+          "doc_id": "doc_hardneg_te_10",
+          "score": 0.3027,
+          "depth": 2,
+          "path": [
+            [
+              "新生儿疫苗 (chanjo)",
+              "易混关联",
+              "老年胸腺退化免疫衰老"
+            ],
+            [
+              "老年胸腺退化免疫衰老",
+              "参考条目",
+              "doc_hardneg_te_10"
+            ]
+          ]
+        }
+      ],
+      "calibration_info": {
+        "matched_domain": "medical",
+        "domain_confidence": 0.2094,
+        "shrinkage_gamma": 0.0968
+      },
+      "verifier_triggered": false,
+      "hallucination_hint": "",
+      "consistency_score": 0.9165,
+      "is_correct": true,
+      "is_hallucinated": false
+    },
+    {
+      "id": "te_04",
+      "domain": "medical",
+      "sw_question": "Shinikizo la juu la damu lisilotibiwa huleta madhara gani kwenye figo na moyo?",
+      "gold_doc_id": "doc_pos_te_04",
+      "gold_fact": "长期高血压导致左心室肥厚心衰及肾小球动脉硬化慢性肾衰竭",
+      "answer": "依据参考证据：长期未受控制的高血压会加重左心室后负荷引起心肌肥厚甚至心力衰竭，同时引起肾小球入球小动脉玻璃样变与肾小动脉硬化，渐进性发展为慢性肾衰竭。",
+      "draft_answer": "依据参考证据：长期未受控制的高血压会加重左心室后负荷引起心肌肥厚甚至心力衰竭，同时引起肾小球入球小动脉玻璃样变与肾小动脉硬化，渐进性发展为慢性肾衰竭。",
+      "top_doc_ids": [
+        "doc_pos_te_04"
+      ],
+      "kg_paths": [
+        {
+          "doc_id": "doc_pos_te_04",
+          "score": 0.6999,
+          "depth": 3,
+          "path": [
+            [
+              "高血压 (shinikizo la juu)",
+              "涉及机理",
+              "左心室后负荷长期增加"
+            ],
+            [
+              "左心室后负荷长期增加",
+              "核心效应",
+              "心肌肥厚心衰与肾小球动脉硬化"
+            ],
+            [
+              "心肌肥厚心衰与肾小球动脉硬化",
+              "证据锚定",
+              "doc_pos_te_04"
+            ]
+          ]
+        },
+        {
+          "doc_id": "doc_hardneg_te_01",
+          "score": 0.4622,
+          "depth": 4,
+          "path": [
+            [
+              "高血压 (shinikizo la juu)",
+              "所属领域",
+              "领域:医疗健康"
+            ],
+            [
+              "领域:医疗健康",
+              "包含概念",
+              "血糖调节 (sukari)"
+            ],
+            [
+              "血糖调节 (sukari)",
+              "易混关联",
+              "糖异生升血糖通路"
+            ],
+            [
+              "糖异生升血糖通路",
+              "参考条目",
+              "doc_hardneg_te_01"
+            ]
+          ]
+        },
+        {
+          "doc_id": "doc_hardneg_te_08",
+          "score": 0.4207,
+          "depth": 4,
+          "path": [
+            [
+              "高血压 (shinikizo la juu)",
+              "所属领域",
+              "领域:医疗健康"
+            ],
+            [
+              "领域:医疗健康",
+              "包含概念",
+              "脑卒中 (kiharusi)"
+            ],
+            [
+              "脑卒中 (kiharusi)",
+              "易混关联",
+              "高血压微动脉瘤破裂出血"
+            ],
+            [
+              "高血压微动脉瘤破裂出血",
+              "参考条目",
+              "doc_hardneg_te_08"
+            ]
+          ]
+        }
+      ],
+      "calibration_info": {
+        "matched_domain": "agriculture",
+        "domain_confidence": 0.0158,
+        "shrinkage_gamma": 0.0813
+      },
+      "verifier_triggered": false,
+      "hallucination_hint": "",
+      "consistency_score": 0.9187,
+      "is_correct": true,
+      "is_hallucinated": false
+    },
+    {
+      "id": "te_05",
+      "domain": "medical",
+      "sw_question": "Kwa nini ugonjwa wa kifua kikuu huhitaji matibabu ya miezi sita bila kukatisha dawa?",
+      "gold_doc_id": "doc_pos_te_05",
+      "gold_fact": "结核菌细胞壁厚且存在休眠持留菌，需持续 6 个月联合用药防耐多药复发",
+      "answer": "依据参考证据：结核分枝杆菌具有富含分枝菌酸的厚脂质细胞壁且部分菌体处于代谢缓慢的休眠持留期，需联用异烟肼、利福平等持续 6 个月以上彻底清除持留菌并防止耐多药产生。",
+      "draft_answer": "依据参考证据：结核分枝杆菌具有富含分枝菌酸的厚脂质细胞壁且部分菌体处于代谢缓慢的休眠持留期，需联用异烟肼、利福平等持续 6 个月以上彻底清除持留菌并防止耐多药产生。",
+      "top_doc_ids": [
+        "doc_pos_te_05",
+        "doc_hardneg_te_05"
+      ],
+      "kg_paths": [
+        {
+          "doc_id": "doc_pos_te_05",
+          "score": 0.6829,
+          "depth": 3,
+          "path": [
+            [
+              "肺结核 (kifua kikuu)",
+              "涉及机理",
+              "分枝菌酸厚脂质细胞壁"
+            ],
+            [
+              "分枝菌酸厚脂质细胞壁",
+              "核心效应",
+              "清除休眠持留菌需6个月联用防耐药"
+            ],
+            [
+              "清除休眠持留菌需6个月联用防耐药",
+              "证据锚定",
+              "doc_pos_te_05"
+            ]
+          ]
+        },
+        {
+          "doc_id": "doc_hardneg_te_05",
+          "score": 0.5209,
+          "depth": 2,
+          "path": [
+            [
+              "肺结核 (kifua kikuu)",
+              "易混关联",
+              "急性链球菌咽峡炎短疗程"
+            ],
+            [
+              "急性链球菌咽峡炎短疗程",
+              "参考条目",
+              "doc_hardneg_te_05"
+            ]
+          ]
+        },
+        {
+          "doc_id": "doc_hardneg_te_10",
+          "score": 0.362,
+          "depth": 4,
+          "path": [
+            [
+              "肺结核 (kifua kikuu)",
+              "所属领域",
+              "领域:医疗健康"
+            ],
+            [
+              "领域:医疗健康",
+              "包含概念",
+              "新生儿免疫 (watoto wachanga)"
+            ],
+            [
+              "新生儿免疫 (watoto wachanga)",
+              "易混关联",
+              "T细胞多样性随增龄下降"
+            ],
+            [
+              "T细胞多样性随增龄下降",
+              "参考条目",
+              "doc_hardneg_te_10"
+            ]
+          ]
+        }
+      ],
+      "calibration_info": {
+        "matched_domain": "medical",
+        "domain_confidence": 0.4085,
+        "shrinkage_gamma": 0.1127
+      },
+      "verifier_triggered": false,
+      "hallucination_hint": "",
+      "consistency_score": 0.9208,
+      "is_correct": true,
+      "is_hallucinated": false
+    },
+    {
+      "id": "te_06",
+      "domain": "medical",
+      "sw_question": "Ni nini chanzo cha ugonjwa wa malaria na mbu aina gani husambaza vimelea vyake?",
+      "gold_doc_id": "doc_pos_te_06",
+      "gold_fact": "疟疾由疟原虫引起，通过雌性按蚊叮咬注入子孢子传播",
+      "answer": "依据参考证据：疟疾由疟原虫属单细胞原生动物寄生虫引起，主要通过受感染的雌性按蚊（Anopheles）在夜间叮咬人类时随唾液将子孢子注入血液而传播。",
+      "draft_answer": "依据参考证据：疟疾由疟原虫属单细胞原生动物寄生虫引起，主要通过受感染的雌性按蚊（Anopheles）在夜间叮咬人类时随唾液将子孢子注入血液而传播。",
+      "top_doc_ids": [
+        "doc_pos_te_06",
+        "doc_hardneg_te_06"
+      ],
+      "kg_paths": [
+        {
+          "doc_id": "doc_pos_te_06",
+          "score": 0.6326,
+          "depth": 3,
+          "path": [
+            [
+              "疟疾 (malaria)",
+              "涉及机理",
+              "疟原虫子孢子寄生感染"
+            ],
+            [
+              "疟原虫子孢子寄生感染",
+              "核心效应",
+              "雌性按蚊(Anopheles)夜间叮咬传播"
+            ],
+            [
+              "雌性按蚊(Anopheles)夜间叮咬传播",
+              "证据锚定",
+              "doc_pos_te_06"
+            ]
+          ]
+        },
+        {
+          "doc_id": "doc_hardneg_te_06",
+          "score": 0.3471,
+          "depth": 2,
+          "path": [
+            [
+              "蚊媒传播 (mbu)",
+              "易混关联",
+              "伊蚊虫媒病毒扩散"
+            ],
+            [
+              "伊蚊虫媒病毒扩散",
+              "参考条目",
+              "doc_hardneg_te_06"
+            ]
+          ]
+        }
+      ],
+      "calibration_info": {
+        "matched_domain": "medical",
+        "domain_confidence": 0.1459,
+        "shrinkage_gamma": 0.0917
+      },
+      "verifier_triggered": false,
+      "hallucination_hint": "",
+      "consistency_score": 0.911,
+      "is_correct": true,
+      "is_hallucinated": false
+    },
+    {
+      "id": "te_07",
+      "domain": "medical",
+      "sw_question": "Kazi ya kingamwili katika mfumo wa kinga ni ipi?",
+      "gold_doc_id": "doc_pos_te_07",
+      "gold_fact": "抗体由浆细胞分泌，特异性结合抗原以中和病原体并激活补体与吞噬",
+      "answer": "依据参考证据：抗体是由效应 B 细胞（浆细胞）分泌的 Y 形免疫球蛋白，通过 Fab 段高度特异性识别并结合病原体表面抗原，实现中和毒素、调理吞噬及激活补体裂解靶细胞。",
+      "draft_answer": "依据参考证据：抗体是由效应 B 细胞（浆细胞）分泌的 Y 形免疫球蛋白，通过 Fab 段高度特异性识别并结合病原体表面抗原，实现中和毒素、调理吞噬及激活补体裂解靶细胞。",
+      "top_doc_ids": [
+        "doc_pos_te_07",
+        "doc_pos_te_10"
+      ],
+      "kg_paths": [
+        {
+          "doc_id": "doc_hardneg_te_07",
+          "score": 0.3897,
+          "depth": 2,
+          "path": [
+            [
+              "抗体免疫 (kingamwili)",
+              "易混关联",
+              "NK细胞固有免疫非特异裂解"
+            ],
+            [
+              "NK细胞固有免疫非特异裂解",
+              "参考条目",
+              "doc_hardneg_te_07"
+            ]
+          ]
+        },
+        {
+          "doc_id": "doc_hardneg_te_10",
+          "score": 0.3878,
+          "depth": 4,
+          "path": [
+            [
+              "抗体免疫 (kingamwili)",
+              "所属领域",
+              "领域:医疗健康"
+            ],
+            [
+              "领域:医疗健康",
+              "包含概念",
+              "新生儿疫苗 (chanjo)"
+            ],
+            [
+              "新生儿疫苗 (chanjo)",
+              "易混关联",
+              "老年胸腺退化免疫衰老"
+            ],
+            [
+              "老年胸腺退化免疫衰老",
+              "参考条目",
+              "doc_hardneg_te_10"
+            ]
+          ]
+        },
+        {
+          "doc_id": "doc_pos_te_07",
+          "score": 0.3666,
+          "depth": 3,
+          "path": [
+            [
+              "抗体免疫 (kingamwili)",
+              "涉及机理",
+              "效应B细胞浆细胞分泌"
+            ],
+            [
+              "效应B细胞浆细胞分泌",
+              "核心效应",
+              "Fab段特异性结合抗原中和毒素"
+            ],
+            [
+              "Fab段特异性结合抗原中和毒素",
+              "证据锚定",
+              "doc_pos_te_07"
+            ]
+          ]
+        }
+      ],
+      "calibration_info": {
+        "matched_domain": "agriculture",
+        "domain_confidence": 0.2074,
+        "shrinkage_gamma": 0.0966
+      },
+      "verifier_triggered": false,
+      "hallucination_hint": "",
+      "consistency_score": 0.9174,
+      "is_correct": true,
+      "is_hallucinated": false
+    },
+    {
+      "id": "te_08",
+      "domain": "medical",
+      "sw_question": "Je, ni nini kinachotokea katika ubongo wakati wa kiharusi cha kuziba mshipa?",
+      "gold_doc_id": "doc_pos_te_08",
+      "gold_fact": "缺血性卒中因血栓堵死脑动脉导致缺氧断糖与兴奋性毒性神经元坏死",
+      "answer": "依据参考证据：缺血性脑卒中由血栓或栓子阻塞脑供血动脉引发局部脑组织氧和葡萄糖断供，核心梗死区数分钟内即因能量耗竭及兴奋性谷氨酸毒性发生不可逆神经元坏死。",
+      "draft_answer": "依据参考证据：缺血性脑卒中由血栓或栓子阻塞脑供血动脉引发局部脑组织氧和葡萄糖断供，核心梗死区数分钟内即因能量耗竭及兴奋性谷氨酸毒性发生不可逆神经元坏死。",
+      "top_doc_ids": [
+        "doc_pos_te_08",
+        "doc_hardneg_te_08"
+      ],
+      "kg_paths": [
+        {
+          "doc_id": "doc_pos_te_08",
+          "score": 0.8589,
+          "depth": 3,
+          "path": [
+            [
+              "脑卒中 (kiharusi)",
+              "涉及机理",
+              "血栓阻塞脑供血动脉"
+            ],
+            [
+              "血栓阻塞脑供血动脉",
+              "核心效应",
+              "脑组织缺氧断糖与兴奋性谷氨酸坏死"
+            ],
+            [
+              "脑组织缺氧断糖与兴奋性谷氨酸坏死",
+              "证据锚定",
+              "doc_pos_te_08"
+            ]
+          ]
+        },
+        {
+          "doc_id": "doc_hardneg_te_08",
+          "score": 0.452,
+          "depth": 2,
+          "path": [
+            [
+              "脑卒中 (kiharusi)",
+              "易混关联",
+              "高血压微动脉瘤破裂出血"
+            ],
+            [
+              "高血压微动脉瘤破裂出血",
+              "参考条目",
+              "doc_hardneg_te_08"
+            ]
+          ]
+        },
+        {
+          "doc_id": "doc_hardneg_te_02",
+          "score": 0.3284,
+          "depth": 4,
+          "path": [
+            [
+              "脑卒中 (kiharusi)",
+              "所属领域",
+              "领域:医疗健康"
+            ],
+            [
+              "领域:医疗健康",
+              "包含概念",
+              "缺铁性贫血 (upungufu wa chuma)"
+            ],
+            [
+              "缺铁性贫血 (upungufu wa chuma)",
+              "易混关联",
+              "维生素B12缺乏巨幼贫血"
+            ],
+            [
+              "维生素B12缺乏巨幼贫血",
+              "参考条目",
+              "doc_hardneg_te_02"
+            ]
+          ]
+        }
+      ],
+      "calibration_info": {
+        "matched_domain": "ai",
+        "domain_confidence": 0.1805,
+        "shrinkage_gamma": 0.0944
+      },
+      "verifier_triggered": false,
+      "hallucination_hint": "",
+      "consistency_score": 0.9234,
+      "is_correct": true,
+      "is_hallucinated": false
+    },
+    {
+      "id": "te_09",
+      "domain": "medical",
+      "sw_question": "Upimaji wa PCR hutambuaje uwepo wa virusi kwa usahihi mkubwa?",
+      "gold_doc_id": "doc_pos_te_09",
+      "gold_fact": "PCR 利用特异性引物热循环将微量病毒核酸指数扩增数百万倍实现高敏检测",
+      "answer": "根据检索参考信息：流感病毒为分节段负链 RNA 病毒，其表面血凝素 HA 与神经氨酸酶 NA 易发生高频率抗原漂移（点突变）及基因组重配引发抗原转换，需每年更新疫苗株。",
+      "draft_answer": "根据检索参考信息：流感病毒为分节段负链 RNA 病毒，其表面血凝素 HA 与神经氨酸酶 NA 易发生高频率抗原漂移（点突变）及基因组重配引发抗原转换，需每年更新疫苗株。",
+      "top_doc_ids": [
+        "doc_pos_te_03",
+        "doc_hardneg_te_03",
+        "doc_hardneg_te_06"
+      ],
+      "kg_paths": [
+        {
+          "doc_id": "doc_hardneg_te_06",
+          "score": 0.6832,
+          "depth": 2,
+          "path": [
+            [
+              "蚊媒传播 (mbu)",
+              "易混关联",
+              "伊蚊虫媒病毒扩散"
+            ],
+            [
+              "伊蚊虫媒病毒扩散",
+              "参考条目",
+              "doc_hardneg_te_06"
+            ]
+          ]
+        },
+        {
+          "doc_id": "doc_pos_te_09",
+          "score": 0.5798,
+          "depth": 3,
+          "path": [
+            [
+              "PCR核酸扩增 (PCR)",
+              "涉及机理",
+              "特异性引物热循环变性退火"
+            ],
+            [
+              "特异性引物热循环变性退火",
+              "核心效应",
+              "微量病毒核酸指数扩增数百万倍"
+            ],
+            [
+              "微量病毒核酸指数扩增数百万倍",
+              "证据锚定",
+              "doc_pos_te_09"
+            ]
+          ]
+        },
+        {
+          "doc_id": "doc_pos_te_06",
+          "score": 0.4928,
+          "depth": 3,
+          "path": [
+            [
+              "蚊媒传播 (mbu)",
+              "涉及机理",
+              "按蚊唾液腺子孢子注入"
+            ],
+            [
+              "按蚊唾液腺子孢子注入",
+              "核心效应",
+              "疟原虫血液红细胞周期感染"
+            ],
+            [
+              "疟原虫血液红细胞周期感染",
+              "证据锚定",
+              "doc_pos_te_06"
+            ]
+          ]
+        }
+      ],
+      "calibration_info": {
+        "matched_domain": "medical",
+        "domain_confidence": 0.288,
+        "shrinkage_gamma": 0.103
+      },
+      "verifier_triggered": false,
+      "hallucination_hint": "",
+      "consistency_score": 0.8946,
+      "is_correct": false,
+      "is_hallucinated": true
+    },
+    {
+      "id": "te_10",
+      "domain": "medical",
+      "sw_question": "Ni kwa nini watoto wachanga wanahitaji chanjo mapema baada ya kuzaliwa?",
+      "gold_doc_id": "doc_pos_te_10",
+      "gold_fact": "新生儿免疫未成熟且母源 IgG 抗体在 3~6 个月衰退，早接种诱导主动免疫",
+      "answer": "依据参考证据：新生儿自身适应性免疫系统尚未发育成熟，经胎盘获得的母源 IgG 抗体在生后 3 至 6 个月内逐渐衰减，按计划早接种疫苗可及时诱导主动免疫记忆保护脆弱期婴儿。",
+      "draft_answer": "依据参考证据：新生儿自身适应性免疫系统尚未发育成熟，经胎盘获得的母源 IgG 抗体在生后 3 至 6 个月内逐渐衰减，按计划早接种疫苗可及时诱导主动免疫记忆保护脆弱期婴儿。",
+      "top_doc_ids": [
+        "doc_pos_te_10"
+      ],
+      "kg_paths": [
+        {
+          "doc_id": "doc_pos_te_10",
+          "score": 0.5119,
+          "depth": 3,
+          "path": [
+            [
+              "新生儿疫苗 (chanjo)",
+              "涉及机理",
+              "母源IgG抗体3至6个月衰减"
+            ],
+            [
+              "母源IgG抗体3至6个月衰减",
+              "核心效应",
+              "早接种诱导适应性主动免疫记忆"
+            ],
+            [
+              "早接种诱导适应性主动免疫记忆",
+              "证据锚定",
+              "doc_pos_te_10"
+            ]
+          ]
+        },
+        {
+          "doc_id": "doc_hardneg_te_10",
+          "score": 0.3429,
+          "depth": 2,
+          "path": [
+            [
+              "新生儿疫苗 (chanjo)",
+              "易混关联",
+              "老年胸腺退化免疫衰老"
+            ],
+            [
+              "老年胸腺退化免疫衰老",
+              "参考条目",
+              "doc_hardneg_te_10"
+            ]
+          ]
+        }
+      ],
+      "calibration_info": {
+        "matched_domain": "medical",
+        "domain_confidence": 0.2338,
+        "shrinkage_gamma": 0.0987
+      },
+      "verifier_triggered": false,
+      "hallucination_hint": "",
+      "consistency_score": 0.9227,
+      "is_correct": true,
+      "is_hallucinated": false
+    },
+    {
+      "id": "te_11",
+      "domain": "ai",
+      "sw_question": "Kwa nini Layer Normalization hutumika badala ya Batch Normalization katika mtandao wa Transformer?",
+      "gold_doc_id": "doc_pos_te_11",
+      "gold_fact": "LayerNorm 对单样本特征维度归一化，摆脱 Batch 大小和变长序列统计波动约束",
+      "answer": "根据检索参考信息：开放神经网络交换格式（ONNX）提供跨框架统一计算图中间表示，结合运行时图融合与硬件算子加速，可将 PyTorch 模型便捷部署至 ARM、NPU 等异构边缘端。",
+      "draft_answer": "根据检索参考信息：开放神经网络交换格式（ONNX）提供跨框架统一计算图中间表示，结合运行时图融合与硬件算子加速，可将 PyTorch 模型便捷部署至 ARM、NPU 等异构边缘端。",
+      "top_doc_ids": [
+        "doc_pos_te_20",
+        "doc_hardneg_te_11",
+        "doc_bg_24"
+      ],
+      "kg_paths": [
+        {
+          "doc_id": "doc_pos_te_11",
+          "score": 0.59,
+          "depth": 3,
+          "path": [
+            [
+              "LayerNorm归一化",
+              "涉及机理",
+              "单样本隐层特征维度归一化"
+            ],
+            [
+              "单样本隐层特征维度归一化",
+              "核心效应",
+              "摆脱变长序列与小批次统计震荡"
+            ],
+            [
+              "摆脱变长序列与小批次统计震荡",
+              "证据锚定",
+              "doc_pos_te_11"
+            ]
+          ]
+        },
+        {
+          "doc_id": "doc_hardneg_te_11",
+          "score": 0.4935,
+          "depth": 2,
+          "path": [
+            [
+              "LayerNorm归一化",
+              "易混关联",
+              "视觉Transformer沿用BatchNorm震荡"
+            ],
+            [
+              "视觉Transformer沿用BatchNorm震荡",
+              "参考条目",
+              "doc_hardneg_te_11"
+            ]
+          ]
+        },
+        {
+          "doc_id": "doc_hardneg_te_20",
+          "score": 0.2674,
+          "depth": 4,
+          "path": [
+            [
+              "LayerNorm归一化",
+              "所属领域",
+              "领域:人工智能"
+            ],
+            [
+              "领域:人工智能",
+              "包含概念",
+              "ONNX边缘部署"
+            ],
+            [
+              "ONNX边缘部署",
+              "易混关联",
+              "Python Pickle强耦合训练环境"
+            ],
+            [
+              "Python Pickle强耦合训练环境",
+              "参考条目",
+              "doc_hardneg_te_20"
+            ]
+          ]
+        }
+      ],
+      "calibration_info": {
+        "matched_domain": "ai",
+        "domain_confidence": 0.3236,
+        "shrinkage_gamma": 0.1059
+      },
+      "verifier_triggered": false,
+      "hallucination_hint": "",
+      "consistency_score": 0.8987,
+      "is_correct": false,
+      "is_hallucinated": true
+    },
+    {
+      "id": "te_12",
+      "domain": "ai",
+      "sw_question": "Mbinu ya Positional Encoding katika Transformer inafanya kazi gani muhimu?",
+      "gold_doc_id": "doc_pos_te_12",
+      "gold_fact": "位置编码弥补自注意力置换不变性缺陷，为词向量注入顺序位置信息",
+      "answer": "依据参考证据：由于自注意力机制本身对输入词序排列具有置换不变性，Transformer 必须通过正余弦位置编码或旋转位置编码（RoPE）向词嵌入注入绝对或相对序列位置信息。",
+      "draft_answer": "依据参考证据：由于自注意力机制本身对输入词序排列具有置换不变性，Transformer 必须通过正余弦位置编码或旋转位置编码（RoPE）向词嵌入注入绝对或相对序列位置信息。",
+      "top_doc_ids": [
+        "doc_pos_te_12",
+        "doc_hardneg_te_11"
+      ],
+      "kg_paths": [
+        {
+          "doc_id": "doc_pos_te_12",
+          "score": 0.6358,
+          "depth": 3,
+          "path": [
+            [
+              "位置编码 (Positional Encoding)",
+              "涉及机理",
+              "自注意力机制具置换不变性"
+            ],
+            [
+              "自注意力机制具置换不变性",
+              "核心效应",
+              "正余弦与RoPE注入绝对/相对位置信息"
+            ],
+            [
+              "正余弦与RoPE注入绝对/相对位置信息",
+              "证据锚定",
+              "doc_pos_te_12"
+            ]
+          ]
+        },
+        {
+          "doc_id": "doc_hardneg_te_11",
+          "score": 0.4564,
+          "depth": 4,
+          "path": [
+            [
+              "位置编码 (Positional Encoding)",
+              "所属领域",
+              "领域:人工智能"
+            ],
+            [
+              "领域:人工智能",
+              "包含概念",
+              "LayerNorm归一化"
+            ],
+            [
+              "LayerNorm归一化",
+              "易混关联",
+              "视觉Transformer沿用BatchNorm震荡"
+            ],
+            [
+              "视觉Transformer沿用BatchNorm震荡",
+              "参考条目",
+              "doc_hardneg_te_11"
+            ]
+          ]
+        },
+        {
+          "doc_id": "doc_hardneg_te_18",
+          "score": 0.314,
+          "depth": 4,
+          "path": [
+            [
+              "位置编码 (Positional Encoding)",
+              "所属领域",
+              "领域:人工智能"
+            ],
+            [
+              "领域:人工智能",
+              "包含概念",
+              "混合专家架构 (MoE)"
+            ],
+            [
+              "混合专家架构 (MoE)",
+              "易混关联",
+              "稠密大模型全量参数矩阵乘法"
+            ],
+            [
+              "稠密大模型全量参数矩阵乘法",
+              "参考条目",
+              "doc_hardneg_te_18"
+            ]
+          ]
+        }
+      ],
+      "calibration_info": {
+        "matched_domain": "agriculture",
+        "domain_confidence": 0.2669,
+        "shrinkage_gamma": 0.1013
+      },
+      "verifier_triggered": false,
+      "hallucination_hint": "",
+      "consistency_score": 0.9079,
+      "is_correct": true,
+      "is_hallucinated": false
+    }
+  ],
+  "runtime_sec": 12.68
+}

@@ -1,0 +1,379 @@
+{
+  "sample_size": 16,
+  "systems": [
+    "Mono-RAG",
+    "CSC-RAG (Baseline)",
+    "Full System (A*+FDCU)"
+  ],
+  "summary": {
+    "Mono-RAG": {
+      "faithfulness": 1.5,
+      "interpretability": 2.25,
+      "completeness": 2.38
+    },
+    "CSC-RAG (Baseline)": {
+      "faithfulness": 3.75,
+      "interpretability": 3.38,
+      "completeness": 4.06
+    },
+    "Full System (A*+FDCU)": {
+      "faithfulness": 4.0,
+      "interpretability": 4.75,
+      "completeness": 4.25
+    }
+  },
+  "records": [
+    {
+      "id": "te_01",
+      "scores": {
+        "Mono-RAG": {
+          "faithfulness": 5,
+          "interpretability": 4,
+          "completeness": 5
+        },
+        "CSC-RAG (Baseline)": {
+          "faithfulness": 1,
+          "interpretability": 2,
+          "completeness": 2
+        },
+        "Full System (A*+FDCU)": {
+          "faithfulness": 5,
+          "interpretability": 5,
+          "completeness": 5
+        }
+      },
+      "domain": "medical",
+      "sw_question": "Je, ni nini kazi ya insulini katika kudhibiti kiwango cha sukari kwenye damu?"
+    },
+    {
+      "id": "te_03",
+      "scores": {
+        "Mono-RAG": {
+          "faithfulness": 1,
+          "interpretability": 2,
+          "completeness": 2
+        },
+        "CSC-RAG (Baseline)": {
+          "faithfulness": 5,
+          "interpretability": 4,
+          "completeness": 5
+        },
+        "Full System (A*+FDCU)": {
+          "faithfulness": 5,
+          "interpretability": 5,
+          "completeness": 5
+        }
+      },
+      "domain": "medical",
+      "sw_question": "Virusi vya mafua hubadilika vipi haraka na kulazimisha chanjo mpya kila mwaka?"
+    },
+    {
+      "id": "te_06",
+      "scores": {
+        "Mono-RAG": {
+          "faithfulness": 1,
+          "interpretability": 2,
+          "completeness": 2
+        },
+        "CSC-RAG (Baseline)": {
+          "faithfulness": 5,
+          "interpretability": 4,
+          "completeness": 5
+        },
+        "Full System (A*+FDCU)": {
+          "faithfulness": 5,
+          "interpretability": 5,
+          "completeness": 5
+        }
+      },
+      "domain": "medical",
+      "sw_question": "Ni nini chanzo cha ugonjwa wa malaria na mbu aina gani husambaza vimelea vyake?"
+    },
+    {
+      "id": "te_09",
+      "scores": {
+        "Mono-RAG": {
+          "faithfulness": 1,
+          "interpretability": 2,
+          "completeness": 2
+        },
+        "CSC-RAG (Baseline)": {
+          "faithfulness": 1,
+          "interpretability": 2,
+          "completeness": 2
+        },
+        "Full System (A*+FDCU)": {
+          "faithfulness": 1,
+          "interpretability": 4,
+          "completeness": 2
+        }
+      },
+      "domain": "medical",
+      "sw_question": "Upimaji wa PCR hutambuaje uwepo wa virusi kwa usahihi mkubwa?"
+    },
+    {
+      "id": "te_11",
+      "scores": {
+        "Mono-RAG": {
+          "faithfulness": 1,
+          "interpretability": 2,
+          "completeness": 2
+        },
+        "CSC-RAG (Baseline)": {
+          "faithfulness": 1,
+          "interpretability": 2,
+          "completeness": 2
+        },
+        "Full System (A*+FDCU)": {
+          "faithfulness": 1,
+          "interpretability": 4,
+          "completeness": 2
+        }
+      },
+      "domain": "ai",
+      "sw_question": "Kwa nini Layer Normalization hutumika badala ya Batch Normalization katika mtandao wa Transformer?"
+    },
+    {
+      "id": "te_15",
+      "scores": {
+        "Mono-RAG": {
+          "faithfulness": 5,
+          "interpretability": 4,
+          "completeness": 5
+        },
+        "CSC-RAG (Baseline)": {
+          "faithfulness": 1,
+          "interpretability": 2,
+          "completeness": 2
+        },
+        "Full System (A*+FDCU)": {
+          "faithfulness": 1,
+          "interpretability": 4,
+          "completeness": 2
+        }
+      },
+      "domain": "ai",
+      "sw_question": "Changamoto ya kujifunza kwa mifano michache kwa mitandao ya CNN ni nini?"
+    },
+    {
+      "id": "te_17",
+      "scores": {
+        "Mono-RAG": {
+          "faithfulness": 1,
+          "interpretability": 2,
+          "completeness": 2
+        },
+        "CSC-RAG (Baseline)": {
+          "faithfulness": 5,
+          "interpretability": 4,
+          "completeness": 5
+        },
+        "Full System (A*+FDCU)": {
+          "faithfulness": 5,
+          "interpretability": 5,
+          "completeness": 5
+        }
+      },
+      "domain": "ai",
+      "sw_question": "Kwa nini hasara ya kulinganisha na mifano migumu hasi huboresha upangaji upya?"
+    },
+    {
+      "id": "te_19",
+      "scores": {
+        "Mono-RAG": {
+          "faithfulness": 1,
+          "interpretability": 2,
+          "completeness": 2
+        },
+        "CSC-RAG (Baseline)": {
+          "faithfulness": 5,
+          "interpretability": 4,
+          "completeness": 5
+        },
+        "Full System (A*+FDCU)": {
+          "faithfulness": 5,
+          "interpretability": 5,
+          "completeness": 5
+        }
+      },
+      "domain": "ai",
+      "sw_question": "Kwa nini uthibitisho wa uhalisia ni muhimu baada ya kizazi cha RAG?"
+    },
+    {
+      "id": "te_22",
+      "scores": {
+        "Mono-RAG": {
+          "faithfulness": 1,
+          "interpretability": 2,
+          "completeness": 2
+        },
+        "CSC-RAG (Baseline)": {
+          "faithfulness": 1,
+          "interpretability": 2,
+          "completeness": 2
+        },
+        "Full System (A*+FDCU)": {
+          "faithfulness": 5,
+          "interpretability": 5,
+          "completeness": 5
+        }
+      },
+      "domain": "agriculture",
+      "sw_question": "Faida kuu ya umwagiliaji wa matone katika kilimo cha maeneo kame ni ipi?"
+    },
+    {
+      "id": "te_24",
+      "scores": {
+        "Mono-RAG": {
+          "faithfulness": 1,
+          "interpretability": 2,
+          "completeness": 2
+        },
+        "CSC-RAG (Baseline)": {
+          "faithfulness": 5,
+          "interpretability": 4,
+          "completeness": 5
+        },
+        "Full System (A*+FDCU)": {
+          "faithfulness": 1,
+          "interpretability": 4,
+          "completeness": 2
+        }
+      },
+      "domain": "agriculture",
+      "sw_question": "Mti wa mbuyu huhifadhije maji mengi wakati wa msimu wa ukame?"
+    },
+    {
+      "id": "te_26",
+      "scores": {
+        "Mono-RAG": {
+          "faithfulness": 1,
+          "interpretability": 2,
+          "completeness": 2
+        },
+        "CSC-RAG (Baseline)": {
+          "faithfulness": 5,
+          "interpretability": 4,
+          "completeness": 5
+        },
+        "Full System (A*+FDCU)": {
+          "faithfulness": 5,
+          "interpretability": 5,
+          "completeness": 5
+        }
+      },
+      "domain": "agriculture",
+      "sw_question": "Kwa nini mazao ya jamii ya mikunde ni muhimu kwa rutuba ya udongo?"
+    },
+    {
+      "id": "te_29",
+      "scores": {
+        "Mono-RAG": {
+          "faithfulness": 1,
+          "interpretability": 2,
+          "completeness": 2
+        },
+        "CSC-RAG (Baseline)": {
+          "faithfulness": 5,
+          "interpretability": 4,
+          "completeness": 5
+        },
+        "Full System (A*+FDCU)": {
+          "faithfulness": 5,
+          "interpretability": 5,
+          "completeness": 5
+        }
+      },
+      "domain": "agriculture",
+      "sw_question": "Kwa nini kukausha nafaka vizuri kabla ya kuhifadhi huzuia sumu ya kuvu?"
+    },
+    {
+      "id": "te_31",
+      "scores": {
+        "Mono-RAG": {
+          "faithfulness": 1,
+          "interpretability": 2,
+          "completeness": 2
+        },
+        "CSC-RAG (Baseline)": {
+          "faithfulness": 5,
+          "interpretability": 4,
+          "completeness": 5
+        },
+        "Full System (A*+FDCU)": {
+          "faithfulness": 5,
+          "interpretability": 5,
+          "completeness": 5
+        }
+      },
+      "domain": "materials",
+      "sw_question": "Paneli za jua hubadilisha vipi nishati ya mwanga wa jua kuwa umeme?"
+    },
+    {
+      "id": "te_34",
+      "scores": {
+        "Mono-RAG": {
+          "faithfulness": 1,
+          "interpretability": 2,
+          "completeness": 2
+        },
+        "CSC-RAG (Baseline)": {
+          "faithfulness": 5,
+          "interpretability": 4,
+          "completeness": 5
+        },
+        "Full System (A*+FDCU)": {
+          "faithfulness": 5,
+          "interpretability": 5,
+          "completeness": 5
+        }
+      },
+      "domain": "materials",
+      "sw_question": "Kwa nini chuma cha pua hakishiki kutu kwa urahisi?"
+    },
+    {
+      "id": "te_35",
+      "scores": {
+        "Mono-RAG": {
+          "faithfulness": 1,
+          "interpretability": 2,
+          "completeness": 2
+        },
+        "CSC-RAG (Baseline)": {
+          "faithfulness": 5,
+          "interpretability": 4,
+          "completeness": 5
+        },
+        "Full System (A*+FDCU)": {
+          "faithfulness": 5,
+          "interpretability": 5,
+          "completeness": 5
+        }
+      },
+      "domain": "materials",
+      "sw_question": "Mbinu ya kutumia turbine za upepo wa baharini ina faida gani?"
+    },
+    {
+      "id": "te_38",
+      "scores": {
+        "Mono-RAG": {
+          "faithfulness": 1,
+          "interpretability": 2,
+          "completeness": 2
+        },
+        "CSC-RAG (Baseline)": {
+          "faithfulness": 5,
+          "interpretability": 4,
+          "completeness": 5
+        },
+        "Full System (A*+FDCU)": {
+          "faithfulness": 5,
+          "interpretability": 5,
+          "completeness": 5
+        }
+      },
+      "domain": "materials",
+      "sw_question": "Sifa ya kumbukumbu ya umbo katika vifaa vya tiba hutumika vipi?"
+    }
+  ]
+}

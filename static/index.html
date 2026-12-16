@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>低资源图谱路径引导与特征校准检索增强推理系统</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --rose: #dc2626;
+      --rose-soft: #fef2f2;
+      --indigo: #4f46e5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      color: #fff;
+      padding: 18px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+    }
+    header h1 { font-size: 19px; font-weight: 700; letter-spacing: 0.2px; }
+    header p { font-size: 12.5px; color: #cbd5e1; margin-top: 2px; }
+    .header-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hbadge {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.24);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+    nav.tabs {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 0 28px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 13px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.18s;
+      white-space: nowrap;
+    }
+    .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { max-width: 1280px; margin: 22px auto; padding: 0 20px 40px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 900px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+      margin-bottom: 18px;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .controls-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 12px; }
+    select, input[type="text"], textarea {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+    }
+    select { min-width: 220px; max-width: 100%; }
+    textarea { width: 100%; min-height: 64px; resize: vertical; }
+    .switch-group { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 13px; }
+    .switch-item { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: #1d4ed8; }
+    .btn:disabled { opacity: 0.6; cursor: wait; }
+    .btn-sm { padding: 6px 12px; font-size: 12.5px; }
+    .pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .pill-blue { background: var(--primary-soft); color: var(--primary); }
+    .pill-green { background: var(--emerald-soft); color: var(--emerald); }
+    .pill-amber { background: var(--amber-soft); color: var(--amber); }
+    .pill-red { background: var(--rose-soft); color: var(--rose); }
+    .ans-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+    .ans-box.good { border-left: 4px solid var(--emerald); }
+    .ans-box.warn { border-left: 4px solid var(--amber); }
+    .ans-box.base { border-left: 4px solid #94a3b8; }
+    .kg-canvas-wrap {
+      overflow-x: auto;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 8px;
+    }
+    .doc-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      background: #fff;
+    }
+    .doc-item.filtered { background: #fef2f2; border-color: #fecaca; opacity: 0.88; }
+    .doc-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; font-size: 12px; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; }
+    th { background: #f8fafc; font-weight: 700; color: #334155; }
+    .fig-img { width: 100%; border-radius: 8px; border: 1px solid var(--border); background: #fff; }
+    .stat-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .stat-val { font-size: 24px; font-weight: 800; color: var(--primary); }
+    .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>面向低资源场景的图谱路径引导与特征校准检索增强推理系统</h1>
+      <p>Low-Resource KG-Guided & Feature-Calibrated RAG System ｜ 课程论文系统实现（张宝庆 · 202325310125）</p>
+    </div>
+    <div class="header-badges" id="headerStats">
+      <span class="hbadge">KB 知识库: 加载中...</span>
+      <span class="hbadge">KG 图谱: 加载中...</span>
+      <span class="hbadge">FDCU 偏度降幅: 加载中...</span>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" onclick="switchTab('studio', this)">实时推理工作台</button>
+    <button class="tab-btn" onclick="switchTab('metrics', this)">对比与消融实验看板</button>
+    <button class="tab-btn" onclick="switchTab('humaneval', this)">人工评估工作台</button>
+    <button class="tab-btn" onclick="switchTab('arch', this)">系统架构与演进脉络</button>
+  </nav>
+
+  <main>
+    <!-- Tab 1: Studio -->
+    <section id="tab-studio" class="tab-panel active">
+      <div class="card">
+        <div class="card-title">
+          <span>低资源 Swahili 跨语种提问与模块消融控制台</span>
+          <span class="pill pill-blue">Swahili → 中文/领域图谱混合推理</span>
+        </div>
+        <div class="controls-row">
+          <label style="font-size:13px;font-weight:600;">测试预设样例：</label>
+          <select id="presetSelect" style="flex:1;min-width:280px;" onchange="onPresetChange()"></select>
+        </div>
+        <textarea id="queryInput" placeholder="输入或选择斯瓦希里语 (Swahili) 科学/医疗/农业/材料问题..."></textarea>
+        <div class="controls-row" style="margin-top:12px;justify-content:space-between;">
+          <div class="switch-group">
+            <label class="switch-item"><input type="checkbox" id="chkFdcu" checked /> FDCU 特征校准</label>
+            <label class="switch-item"><input type="checkbox" id="chkKg" checked /> 知识图谱路径引导</label>
+            <select id="kgAlgo" style="min-width:140px;padding:6px 10px;">
+              <option value="astar">A* 启发式搜索</option>
+              <option value="mcts">MCTS 蒙特卡洛树</option>
+              <option value="bfs">BFS 盲目搜索</option>
+            </select>
+            <label class="switch-item"><input type="checkbox" id="chkRerank" checked /> 对比重排去噪</label>
+            <label class="switch-item"><input type="checkbox" id="chkVerify" checked /> 事实验证闭环</label>
+          </div>
+          <button class="btn" id="runBtn" onclick="executeQuery()">执行跨语种检索与推理</button>
+        </div>
+      </div>
+
+      <div id="resultArea" style="display:none;">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">
+              <span>本文整合系统输出 (KG-Calibrated CSC-RAG)</span>
+              <span id="sysBadges"></span>
+            </div>
+            <div id="sysAnswerBox" class="ans-box good"></div>
+            <div id="verifierBox" style="margin-top:10px;display:none;"></div>
+            <div id="goldRefBox" style="margin-top:10px;font-size:12.5px;color:var(--muted);"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">
+              <span>传统单语基线对照 (Mono-RAG BM25)</span>
+              <span id="monoBadges"></span>
+            </div>
+            <div id="monoAnswerBox" class="ans-box base"></div>
+            <div id="fdcuMetaBox" style="margin-top:12px;font-size:12.5px;color:var(--muted);"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>知识图谱多跳推理路径可视化 (A* / MCTS Search Trace)</span>
+            <span id="kgStatsBadge" class="pill pill-blue"></span>
+          </div>
+          <div id="kgSvgArea" class="kg-canvas-wrap"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title"><span>精选支撑证据文档 (Top-K Kept)</span></div>
+            <div id="keptDocsList"></div>
+          </div>
+          <div class="card">
+            <div class="card-title"><span>对比重排器拦截的硬负/噪声文档 (Filtered Noise)</span></div>
+            <div id="filteredDocsList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Metrics -->
+    <section id="tab-metrics" class="tab-panel">
+      <div class="grid-3" id="kpiCards"></div>
+      <div class="card">
+        <div class="card-title"><span>五大方案及模块消融实验对比汇总表（40 道未见 Swahili 测试题）</span></div>
+        <div style="overflow-x:auto;">
+          <table id="compTable">
+            <thead>
+              <tr>
+                <th>系统配置</th><th>Recall@1</th><th>Recall@3</th><th>MRR@3</th>
+                <th>噪声漏入率</th><th>回答准确率</th><th>幻觉率</th><th>FactScore</th><th>平均延迟</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>知识图谱路径搜索内核效率对比（BFS vs A* vs MCTS）</span></div>
+        <table id="kgTable">
+          <thead>
+            <tr><th>搜索算法</th><th>平均扩展节点数</th><th>平均生成节点数</th><th>路径目标召回率</th><th>平均检索耗时</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title"><span>图1：五大方案核心性能对比</span></div>
+          <img class="fig-img" src="/results/fig1_main_comparison.png" alt="fig1" />
+        </div>
+        <div class="card">
+          <div class="card-title"><span>图2：对比损失收敛与 FDCU 偏度压缩</span></div>
+          <img class="fig-img" src="/results/fig2_training_and_fdcu.png" alt="fig2" />
+        </div>
+        <div class="card">
+          <div class="card-title"><span>图3：BFS / A* / MCTS 搜索树剪枝效率</span></div>
+          <img class="fig-img" src="/results/fig3_kg_search_comparison.png" alt="fig3" />
+        </div>
+        <div class="card">
+          <div class="card-title"><span>图4：四大领域准确率与人工评估均值</span></div>
+          <img class="fig-img" src="/results/fig4_domain_and_human_eval.png" alt="fig4" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Human Evaluation -->
+    <section id="tab-humaneval" class="tab-panel">
+      <div class="card">
+        <div class="card-title">
+          <span>人工评估统计汇总（分层抽样 n=16，1~5 分制）</span>
+          <span class="pill pill-green">支持实时打分保存至 results/human_eval.json</span>
+        </div>
+        <table id="heSummaryTable">
+          <thead>
+            <tr><th>评测系统</th><th>事实忠实度 (Faithfulness)</th><th>推理可解释性 (Interpretability)</th><th>回答完整性 (Completeness)</th><th>三项总均分</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>抽样评测明细与交互式评分修订</span></div>
+        <div style="overflow-x:auto;">
+          <table id="heDetailTable">
+            <thead>
+              <tr><th>题号</th><th>领域</th><th>Swahili 问题</th><th>系统</th><th>忠实度</th><th>可解释性</th><th>完整性</th><th>操作</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Architecture -->
+    <section id="tab-arch" class="tab-panel">
+      <div class="card">
+        <div class="card-title"><span>贯穿式课程研究主线演进（ep1 ~ ep5 → ep6 融合架构）</span></div>
+        <table>
+          <thead>
+            <tr><th>阶段实践</th><th>核心方法贡献</th><th>在本系统中的融合模块定位</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>EP1 知识表示与推理</strong></td><td>产生式规则与知识图谱三元组符号表达</td><td>领域概念与关系网络骨架设计（无幻觉符号溯源）</td></tr>
+            <tr><td><strong>EP2 混合分层推理</strong></td><td>确定性硬规则初筛 + 不确定性软评估协同</td><td>双通道硬约束校验与概率重排融合思想</td></tr>
+            <tr><td><strong>EP3 图谱多跳搜索</strong></td><td>状态空间形式化 + A* / MCTS 启发式剪枝搜索</td><td><code>KGMultiHopSearcher</code> 多跳证据链生成与引导</td></tr>
+            <tr><td><strong>EP4 小样本特征校准</strong></td><td>Tukey 幂变换 + 领域先验收缩校准（FDCU）</td><td><code>FeatureDistributionCalibrator</code> 缓解跨语种向量偏态漂移</td></tr>
+            <tr><td><strong>EP5 低资源对比 RAG</strong></td><td>InfoNCE 双语编码 + 延迟交互重排 + 事实验证</td><td>跨语种语义对齐、硬负噪声过滤与幻觉拦截闭环</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let PRESETS = [];
+
+    function switchTab(id, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    async function loadPresets() {
+      const res = await fetch('/api/presets');
+      const data = await res.json();
+      PRESETS = data.presets;
+      const sel = document.getElementById('presetSelect');
+      sel.innerHTML = PRESETS.map(p =>
+        `<option value="${p.id}">[${p.id} · ${p.domain}] ${p.sw_question}</option>`
+      ).join('');
+      if (PRESETS.length > 0) {
+        document.getElementById('queryInput').value = PRESETS[0].sw_question;
+      }
+      document.getElementById('headerStats').innerHTML = `
+        <span class="hbadge">KB 知识库: ${data.kb_size} 篇（含40硬负+25噪声）</span>
+        <span class="hbadge">KG 图谱: ${data.kg_stats.num_entities} 实体 / ${data.kg_stats.num_triples} 三元组</span>
+        <span class="hbadge">FDCU 偏度降幅: -${data.fdcu_stats.skew_reduction_pct}%</span>
+      `;
+    }
+
+    function onPresetChange() {
+      const pid = document.getElementById('presetSelect').value;
+      const found = PRESETS.find(p => p.id === pid);
+      if (found) document.getElementById('queryInput').value = found.sw_question;
+    }
+
+    function renderKgPaths(paths, stats) {
+      const wrap = document.getElementById('kgSvgArea');
+      document.getElementById('kgStatsBadge').textContent =
+        `算法: ${(stats.algorithm || '').toUpperCase()} | 扩展节点: ${stats.expanded_nodes} | 生成节点: ${stats.generated_nodes} | 耗时: ${stats.search_time_ms} ms`;
+
+      if (!paths || paths.length === 0) {
+        wrap.innerHTML = '<div style="color:#64748b;font-size:13px;">未触发图谱路径搜索或当前提问未匹配到预置起点实体，系统仅使用双语语义检索与 FDCU 校准。</div>';
+        return;
+      }
+      let html = '';
+      paths.forEach((p, idx) => {
+        const nodes = [];
+        if (p.path.length > 0) {
+          nodes.push({ label: p.path[0][0], rel: null });
+          p.path.forEach(([h, r, t]) => nodes.push({ label: t, rel: r }));
+        }
+        html += `<div style="margin-bottom:${idx < paths.length - 1 ? '14px' : '0'};">`;
+        html += `<div style="font-size:12px;color:#475569;margin-bottom:6px;font-weight:600;">路径 #${idx + 1} · 目标文档 [${p.doc_id}] · 路径置信度 ${(p.score * 100).toFixed(1)}% · 跳数 ${p.depth}</div>`;
+        html += `<div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">`;
+        nodes.forEach((nd, ni) => {
+          if (nd.rel) {
+            html += `<span style="font-size:11.5px;color:#2563eb;background:#dbeafe;padding:2px 8px;border-radius:6px;">—[${nd.rel}]→</span>`;
+          }
+          const isLast = ni === nodes.length - 1;
+          const isNoise = nd.label.includes('hardneg');
+          const bg = isLast ? (isNoise ? '#fee2e2' : '#d1fae5') : (ni === 0 ? '#e0e7ff' : '#ffffff');
+          const bd = isLast ? (isNoise ? '#ef4444' : '#10b981') : '#94a3b8';
+          html += `<span style="font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:8px;background:${bg};border:1.5px solid ${bd};">${nd.label}</span>`;
+        });
+        html += `</div></div>`;
+      });
+      wrap.innerHTML = html;
+    }
+
+    function renderDocList(elId, docs, isFiltered) {
+      const el = document.getElementById(elId);
+      if (!docs || docs.length === 0) {
+        el.innerHTML = '<div style="color:#64748b;font-size:13px;">暂无文档</div>';
+        return;
+      }
+      el.innerHTML = docs.map(d => `
+        <div class="doc-item ${isFiltered ? 'filtered' : ''}">
+          <div class="doc-meta">
+            <strong>[${d.doc_id}]</strong>
+            <span class="pill ${d.is_noise ? 'pill-red' : 'pill-green'}">${d.is_noise ? '噪声/硬负样本' : '真实支撑文档'}</span>
+            ${d.dense_score !== undefined ? `<span>语义分: ${d.dense_score}</span>` : ''}
+            ${d.kg_score > 0 ? `<span style="color:#2563eb;font-weight:600;">图谱分: ${d.kg_score}</span>` : ''}
+            ${d.rerank_prob !== undefined ? `<span>重排概率: ${d.rerank_prob}</span>` : ''}
+            ${d.rank_score !== undefined ? `<span>综合分: ${d.rank_score}</span>` : ''}
+          </div>
+          <div>${d.text}</div>
+        </div>
+      `).join('');
+    }
+
+    async function executeQuery() {
+      const btn = document.getElementById('runBtn');
+      btn.disabled = true;
+      btn.textContent = '推理计算中...';
+      try {
+        const payload = {
+          query: document.getElementById('queryInput').value,
+          preset_id: document.getElementById('presetSelect').value,
+          use_calibrator: document.getElementById('chkFdcu').checked,
+          use_kg_search: document.getElementById('chkKg').checked,
+          kg_algorithm: document.getElementById('kgAlgo').value,
+          use_reranker: document.getElementById('chkRerank').checked,
+          use_verifier: document.getElementById('chkVerify').checked,
+        };
+        const res = await fetch('/api/query', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        const sys = data.system_result;
+        const mono = data.baseline_mono;
+
+        document.getElementById('resultArea').style.display = 'block';
+        document.getElementById('sysAnswerBox').textContent = sys.answer;
+        document.getElementById('sysAnswerBox').className = 'ans-box ' + (sys.verifier_triggered ? 'warn' : 'good');
+        document.getElementById('sysBadges').innerHTML = `
+          <span class="pill pill-green">一致分 ${sys.consistency_score}</span>
+          <span class="pill pill-blue">${sys.latency_ms} ms</span>
+        `;
+
+        const vBox = document.getElementById('verifierBox');
+        if (sys.verifier_triggered) {
+          vBox.style.display = 'block';
+          vBox.innerHTML = `<div class="pill pill-amber" style="margin-bottom:4px;">事实验证器已拦截并修正幻觉草稿</div>
+            <div style="font-size:12.5px;color:#92400e;">${sys.hallucination_hint}<br/>原始草稿：${sys.draft_answer}</div>`;
+        } else {
+          vBox.style.display = 'none';
+        }
+
+        document.getElementById('goldRefBox').innerHTML = data.gold_fact
+          ? `<strong>标准事实参考 [${data.gold_doc_id}]：</strong>${data.gold_fact}`
+          : '';
+
+        document.getElementById('monoAnswerBox').textContent = mono.answer;
+        document.getElementById('monoBadges').innerHTML = `<span class="pill pill-blue">${mono.latency_ms} ms</span>`;
+
+        const cal = sys.calibration_info || {};
+        document.getElementById('fdcuMetaBox').innerHTML = cal.matched_domain
+          ? `<strong>FDCU 特征校准：</strong>匹配先验领域 <code>${cal.matched_domain}</code>（置信度 ${cal.domain_confidence}，收缩系数 γ=${cal.shrinkage_gamma}）`
+          : `<strong>FDCU 特征校准：</strong>未启用`;
+
+        renderKgPaths(sys.kg_paths, sys.kg_stats);
+        renderDocList('keptDocsList', sys.retrieved_docs, false);
+        renderDocList('filteredDocsList', sys.filtered_docs, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '执行跨语种检索与推理';
+      }
+    }
+
+    async function loadMetrics() {
+      const res = await fetch('/api/metrics');
+      if (!res.ok) return;
+      const m = await res.json();
+      const full = m.comparison_metrics['Full System (A*+FDCU)'];
+      const csc = m.comparison_metrics['CSC-RAG (Baseline)'];
+      document.getElementById('kpiCards').innerHTML = `
+        <div class="stat-card"><div class="stat-val">${full.recall_at_3}%</div><div class="stat-lbl">Top-3 检索召回率 (较 CSC-RAG +${(full.recall_at_3 - csc.recall_at_3).toFixed(1)}%)</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--emerald);">${full.answer_accuracy}%</div><div class="stat-lbl">低资源问答准确率 (较 Mono-RAG +${(full.answer_accuracy - m.comparison_metrics['Mono-RAG'].answer_accuracy).toFixed(1)}%)</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--rose);">${full.hallucination_rate}%</div><div class="stat-lbl">事实幻觉率 (较 Mono-RAG 下降 ${(m.comparison_metrics['Mono-RAG'].hallucination_rate - full.hallucination_rate).toFixed(1)}%)</div></div>
+      `;
+
+      const tbody = document.querySelector('#compTable tbody');
+      tbody.innerHTML = Object.entries(m.comparison_metrics).map(([name, v]) => `
+        <tr>
+          <td><strong>${name}</strong></td>
+          <td>${v.recall_at_1}%</td><td>${v.recall_at_3}%</td><td>${v.mrr_at_3}%</td>
+          <td>${v.noise_leakage}%</td><td><strong>${v.answer_accuracy}%</strong></td>
+          <td>${v.hallucination_rate}%</td><td>${v.fact_score}%</td><td>${v.avg_latency_ms} ms</td>
+        </tr>
+      `).join('');
+
+      const kgBody = document.querySelector('#kgTable tbody');
+      kgBody.innerHTML = Object.entries(m.kg_search_comparison).map(([alg, v]) => `
+        <tr>
+          <td><strong>${alg}</strong></td>
+          <td>${v.kg_avg_expanded}</td><td>${v.kg_avg_generated}</td>
+          <td>${v.kg_path_recall}%</td><td>${v.kg_search_ms} ms</td>
+        </tr>
+      `).join('');
+    }
+
+    async function loadHumanEval() {
+      const res = await fetch('/api/human_eval');
+      if (!res.ok) return;
+      const data = await res.json();
+      renderHumanEval(data);
+    }
+
+    function renderHumanEval(data) {
+      const sBody = document.querySelector('#heSummaryTable tbody');
+      sBody.innerHTML = data.systems.map(sys => {
+        const s = data.summary[sys];
+        const avg = ((s.faithfulness + s.interpretability + s.completeness) / 3).toFixed(2);
+        return `<tr><td><strong>${sys}</strong></td><td>${s.faithfulness}</td><td>${s.interpretability}</td><td>${s.completeness}</td><td><strong>${avg}</strong></td></tr>`;
+      }).join('');
+
+      const dBody = document.querySelector('#heDetailTable tbody');
+      const rows = [];
+      data.records.forEach(rec => {
+        const sys = 'Full System (A*+FDCU)';
+        const sc = rec.scores[sys];
+        rows.push(`
+          <tr>
+            <td>${rec.id}</td>
+            <td>${rec.domain}</td>
+            <td style="max-width:340px;">${rec.sw_question}</td>
+            <td>${sys}</td>
+            <td><input type="number" min="1" max="5" id="f_${rec.id}" value="${sc.faithfulness}" style="width:58px;padding:4px;" /></td>
+            <td><input type="number" min="1" max="5" id="i_${rec.id}" value="${sc.interpretability}" style="width:58px;padding:4px;" /></td>
+            <td><input type="number" min="1" max="5" id="c_${rec.id}" value="${sc.completeness}" style="width:58px;padding:4px;" /></td>
+            <td><button class="btn btn-sm" onclick="saveHumanEval('${rec.id}')">保存评分</button></td>
+          </tr>
+        `);
+      });
+      dBody.innerHTML = rows.join('');
+    }
+
+    async function saveHumanEval(qid) {
+      const payload = {
+        id: qid,
+        system: 'Full System (A*+FDCU)',
+        faithfulness: parseInt(document.getElementById('f_' + qid).value, 10),
+        interpretability: parseInt(document.getElementById('i_' + qid).value, 10),
+        completeness: parseInt(document.getElementById('c_' + qid).value, 10),
+      };
+      const res = await fetch('/api/human_eval', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (res.ok) {
+        const updated = await res.json();
+        renderHumanEval(updated);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadPresets();
+      loadMetrics();
+      loadHumanEval();
+    });
+  </script>
+</body>
+</html>
